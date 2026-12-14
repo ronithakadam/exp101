@@ -27,7 +27,7 @@ pipeline {
             steps {
                 echo "Building image tagged with Build #${env.BUILD_NUMBER} and latest..."
 
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat '"C:\\Users\\Ronitha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5000/student-demo-app:%BUILD_NUMBER% -t localhost:5000/student-demo-app:latest .'
             }
         }
 
@@ -35,8 +35,8 @@ pipeline {
             steps {
                 echo "Pushing versioned and latest tags to local registry..."
 
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+               bat '"C:\\Users\\Ronitha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/student-demo-app:%BUILD_NUMBER%'
+               bat '"C:\\Users\\Ronitha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/student-demo-app:latest'
             }
         }
     }
