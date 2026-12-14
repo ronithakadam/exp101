@@ -18,7 +18,7 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 echo "Verifying Python syntax..."
-                bat 'python -m py_compile app.py'
+                bat 'py -m py_compile app.py'
             }
         }
 
